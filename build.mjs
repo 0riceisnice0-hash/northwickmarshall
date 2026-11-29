@@ -39,6 +39,14 @@ const people = [
     ],
   },
   {
+    role: 'Web & Software Developer', name: 'Zachery Bartley', slug: 'zachery-bartley', image: 'people/zachery.png', width: 592, height: 866,
+    paragraphs: [
+      'Zach Bartley manages website production for Northwick Marshall, from the first brief through to launch. He has built 38 websites and works quickly while taking the time to get the details right.',
+      'He uses SEO to help businesses show up on Google and bring in enquiries. That means getting the basics right, from how pages are structured and how quickly they load to making it easy for visitors to get in touch.',
+      'Zach also builds CRMs and custom software for businesses. He starts by finding out how people work day to day, then builds tools that fit the job.',
+    ],
+  },
+  {
     name: 'Matt Smith', slug: 'associate-four', role: 'Lorem ipsum dolor sit amet',
     image: 'people/placeholder.svg', width: 600, height: 800,
     paragraphs: [longer, lorem],
@@ -171,7 +179,7 @@ for (const [path, page] of Object.entries(pages)) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#031f40"><meta name="robots" content="noindex,nofollow">
 <title>${page.title} | Northwick Marshall</title><meta name="description" content="Northwick Marshall Consulting — consultancy for small and medium businesses. Diagnose, Design & Deliver, Partner and Transform.">
 <meta property="og:title" content="${page.title} | Northwick Marshall"><meta property="og:description" content="Smart business support. Clarity, direction and a partnership for your next chapter."><meta property="og:type" content="website"><meta property="og:image" content="https://0riceisnice0-hash.github.io/northwickmarshall/assets/london-dusk.jpg">
-<link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/styles.css?v=10"><script src="assets/site.js?v=3" defer></script>${path === 'index.html' ? '<link rel="stylesheet" href="assets/home.css?v=7"><script src="assets/home.js?v=6" defer></script>' : ''}${path === 'associates.html' ? '<link rel="stylesheet" href="assets/people.css?v=13"><script type="module" src="assets/people.js?v=10"></script>' : ''}
+<link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/styles.css?v=10"><script src="assets/site.js?v=3" defer></script>${path === 'index.html' ? '<link rel="stylesheet" href="assets/home.css?v=7"><script src="assets/home.js?v=6" defer></script>' : ''}${path === 'associates.html' ? '<link rel="stylesheet" href="assets/people.css?v=14"><script type="module" src="assets/people.js?v=10"></script>' : ''}
 </head><body class="page-${path.replace('.html', '')}"><a class="skip-link" href="#main">Skip to content</a>${nav(page.active)}<main id="main">${page.content}</main>${footer(path === 'index.html')}</body></html>\n`);
 }
 await writeFile(new URL('.nojekyll', out), '');
