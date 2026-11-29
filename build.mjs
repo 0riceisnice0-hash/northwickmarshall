@@ -8,6 +8,7 @@ const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do e
 const longer = `${lorem} Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`;
 const phoneDisplay = '07879 650669';
 const phoneInternational = '+447879650669';
+const homeIntroduction = 'We specialise in enabling businesses to deliver key projects on time and on budget. Using years of experience with large blue-chip companies, we act as the perfect plug in to your business helping you navigate IT Change & Transformation.';
 const introduction = "We're here to help with everything from health checks, strategic roadmaps and long-term partnerships, supporting small and medium-sized business owners to move their business forward.";
 const companyParagraphs = [
   "We're here to help and support our clients to achieve a positive outcome, gaining their trust through developing step by step plans and working alongside them to hit their targets. We've been around for 12 years, and even during that time, the things that matter to our customers have changed. We want to make an impact every time we engage and bring our experience to bear on whatever business problem is presented.",
@@ -61,7 +62,22 @@ const services = [
       { title: 'Feasibility report', text: 'This focuses on a specific opportunity and reviews the scope or idea, the potential size of the opportunity, possible outcomes, a likely entry strategy and an outline business process. We consider the commercial, operational, legal, technical and financial feasibility before making a recommendation.' },
     ],
   },
-  { slug: 'design-deliver', name: 'Design & Deliver', summary: 'Building custom roadmaps and delivering frameworks for immediate tactical improvements.', description: lorem, image: 'workspace.jpg', alt: 'A sunlit meeting space with a long table and glass partitions', heading: 'Turn direction into delivery', sections: ['Your roadmap', 'Practical frameworks', 'Delivery approach', 'Next steps'].map(title => ({ title, text: lorem })) },
+  {
+    slug: 'design-deliver',
+    name: 'Design & Deliver',
+    summary: 'Building custom roadmaps and delivery frameworks for immediate tactical improvements.',
+    description: 'With the foundations in place and stable, we help to deliver growth with specialised solutions including project and change management, staff training and development, or targeted technology to help our customers’ businesses move into high gear.',
+    image: 'workspace.jpg',
+    alt: 'A sunlit meeting space with a long table and glass partitions',
+    heading: 'Turn direction into delivery',
+    included: 'A full range of services with a joint ownership and delivery, helping to get the best out of people, process and technology.',
+    sections: [
+      { title: 'Your roadmap', text: 'Designing a roadmap of activities that prioritise the biggest value to the business and setting out a delivery plan to get from start to finish.' },
+      { title: 'Practical frameworks', text: 'Deploying tools and techniques from project management to process re-engineering, and leadership coaching to training and development plans, to drive the business to the next level of success.' },
+      { title: 'Delivery approach', text: 'With monthly coaching, project reporting and oversight, and regular updates on staff progress, we make sure that changes made to the business are visible and embedded for maximum value.' },
+      { title: 'Next steps', text: 'We can work with existing suppliers to make sure everything is aligned, from the website and social media to branding, financial reporting, legal and compliance, or any other business partner, to ensure success.' },
+    ],
+  },
   { slug: 'transform', name: 'Partner and Transform', summary: 'Embedded partnership focusing on long-term value creation and organisational evolution.', description: lorem, image: 'london-dusk.jpg', alt: 'The City of London skyline across the River Thames at dusk', heading: 'Build what comes next', sections: ['Our partnership', 'Business evolution', 'Long-term value', 'Next steps'].map(title => ({ title, text: lorem })) },
 ];
 
@@ -70,18 +86,18 @@ function brand() {
 }
 function nav(active) {
   const items = [['about', 'About'], ['services', 'Services'], ['associates', 'Associates'], ['contact', 'Contact']];
-  return `<header class="header"><div class="wrap header-inner">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Main navigation">${items.map(([key, label]) => `<a href="${key}.html" ${active === key ? 'aria-current="page"' : ''}>${label}</a>`).join('')}${link('contact.html', 'Book a call', 'button button-small')}</nav></div></header>`;
+  return `<header class="header"><div class="wrap header-inner">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Main navigation">${items.map(([key, label]) => `<a href="${key}.html" ${active === key ? 'aria-current="page"' : ''}>${label}</a>`).join('')}${link('contact.html', 'Contact us', 'button button-small')}</nav></div></header>`;
 }
 function footer(compact = false) {
   return `<footer class="footer"><div class="wrap footer-main">${brand()}<div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="associates.html">Associates</a><a href="contact.html">Contact</a></div>${compact ? '' : '<a class="footer-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com</a>'}</div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Northwick Marshall</span><span>northwickmarshall.co.uk</span><a href="privacy.html">Privacy policy</a></div></footer>`;
 }
-const cta = () => `<section class="cta"><div class="wrap closing-content"><div class="closing-copy"><h2>Let’s talk about<br> your business</h2><p>A health check, a strategic roadmap or support through a wider business change. Tell us what you want to work on.</p>${link('contact.html', 'Book a call', 'button button-dark')}<p class="closing-preparation">Tell us about your current challenge, the outcome you want and any key timescales.</p></div><div class="closing-details"><h3>Contact Ben</h3><p class="closing-experience">Business analysis and project delivery, backed by over 20 years of experience.</p><a class="closing-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com${arrow}</a><div class="closing-service-links">${services.map(service => link(`${service.slug}.html`, service.name)).join('')}</div></div></div></section>`;
+const cta = () => `<section class="cta"><div class="wrap closing-content"><div class="closing-copy"><h2>Let’s talk about<br> your business</h2><p>A health check, a strategic roadmap or support through a wider business change. Tell us what you want to work on.</p>${link('contact.html', 'Contact us', 'button button-dark')}<p class="closing-preparation">Tell us about your current challenge, the outcome you want and any key timescales.</p></div><div class="closing-details"><h3>Contact Ben</h3><p class="closing-experience">Business analysis and project delivery, backed by over 20 years of experience.</p><a class="closing-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com${arrow}</a><div class="closing-service-links">${services.map(service => link(`${service.slug}.html`, service.name)).join('')}</div></div></div></section>`;
 const teamContact = () => `<section class="cta team-contact" aria-labelledby="team-contact-title">
     <div class="wrap closing-content">
       <div class="closing-copy">
         <h2 id="team-contact-title">Let’s talk about your business</h2>
         <p>Tell us what you’re working on, what you want to achieve and any key timescales.</p>
-        ${link('contact.html', 'Book a call', 'button button-dark')}
+        ${link('contact.html', 'Contact us', 'button button-dark')}
       </div>
       <div class="closing-details">
         <h3>Contact Us</h3>
@@ -90,7 +106,7 @@ const teamContact = () => `<section class="cta team-contact" aria-labelledby="te
       </div>
     </div>
   </section>`;
-const office = () => `<figure class="office-image">${photo('office-concept.jpg', 'AI visualisation of a Northwick Marshall meeting room with brass signage on a navy wall')}</figure>`;
+const office = () => `<figure class="office-image">${photo('workspace.jpg', 'Stock photograph of a bright meeting room with a long table and glass partitions')}</figure>`;
 
 function serviceList(items = services, heading = 'h3') {
   return `<div class="service-grid">${items.map(s => `<article class="service-card"><a class="service-photo" href="${s.slug}.html" aria-label="Explore ${s.name}">${photo(s.image, s.alt)}</a><${heading}><a href="${s.slug}.html">${s.name}${arrow}</a></${heading}><p>${s.summary}</p></article>`).join('')}</div>`;
@@ -110,7 +126,7 @@ pages['index.html'] = {
   title: 'Consultancy for small and medium businesses', active: '',
   content: `<section class="home-hero" data-stack-panel aria-labelledby="hero-title">
     <div class="hero-backdrop" aria-hidden="true"><img src="assets/london-dusk.jpg" alt="" width="1800" height="1200" fetchpriority="high"></div>
-    <div class="wrap hero-composition"><div class="hero-copy"><h1 id="hero-title">Consultancy for<br> <span class="accent">small and medium<br> businesses</span></h1><p>${introduction}</p>${link('contact.html', 'Book a call', 'button')}</div></div>
+    <div class="wrap hero-composition"><div class="hero-copy"><h1 id="hero-title">Consultancy for<br> <span class="accent">small and medium<br> businesses</span></h1><p>${homeIntroduction}</p>${link('contact.html', 'Contact us', 'button')}</div></div>
   </section>
   <div class="home-content">${support()}<div class="panel-pause" aria-hidden="true"></div>
   <section class="section home-partnership" data-stack-panel><div class="wrap partnership-layout"><div><h2>Northwick Marshall<br>Consulting</h2>${companyCopy()}<div class="partnership-links">${link('about.html', 'About Northwick Marshall')}${link('associates.html', 'Meet our associates')}</div></div>${office()}</div></section><div class="panel-pause" aria-hidden="true"></div>${cta()}</div>`,
@@ -127,7 +143,7 @@ for (const service of services) {
   const title = service.slug === 'design-deliver' ? 'Design<br>& Deliver' : service.slug === 'transform' ? 'Partner and<br> Transform' : service.name;
   pages[`${service.slug}.html`] = {
     title: service.name, active: 'services',
-    content: `<section class="service-hero wrap"><div><h1>${title}</h1><p>${service.summary}</p>${link('contact.html', 'Book a call', 'button')}</div>${photo(service.image, service.alt, true)}</section><section class="section"><div class="wrap reading-split"><h2>${service.heading}</h2><p class="lead">${service.description}</p></div></section><section class="section deliverables"><div class="wrap"><div class="section-top"><h2>What’s included</h2><p>${service.included ?? lorem}</p></div><div class="detail-grid">${service.sections.map(section => `<article><h3>${section.title}</h3><p>${section.text}</p></article>`).join('')}</div></div></section><section class="section"><div class="wrap"><div class="section-top"><h2>Keep exploring</h2>${link('services.html', 'All services')}</div>${serviceList(services.filter(s => s.slug !== service.slug))}</div></section>${cta()}`,
+    content: `<section class="service-hero wrap"><div><h1>${title}</h1><p>${service.summary}</p>${link('contact.html', 'Contact us', 'button')}</div>${photo(service.image, service.alt, true)}</section><section class="section"><div class="wrap reading-split"><h2>${service.heading}</h2><p class="lead">${service.description}</p></div></section><section class="section deliverables"><div class="wrap"><div class="section-top"><h2>What’s included</h2><p>${service.included ?? lorem}</p></div><div class="detail-grid">${service.sections.map(section => `<article><h3>${section.title}</h3><p>${section.text}</p></article>`).join('')}</div></div></section><section class="section"><div class="wrap"><div class="section-top"><h2>Keep exploring</h2>${link('services.html', 'All services')}</div>${serviceList(services.filter(s => s.slug !== service.slug))}</div></section>${cta()}`,
   };
 }
 pages['associates.html'] = {
