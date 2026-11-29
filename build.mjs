@@ -41,8 +41,8 @@ const people = [
   {
     role: 'Web & Software Developer', name: 'Zachery Bartley', slug: 'zachery-bartley', image: 'people/zachery.png', width: 592, height: 866,
     paragraphs: [
-      'Zach Bartley leads website production for Northwick Marshall. He has built 38 websites and manages projects from the initial brief through design, development and launch. He is used to working to tight deadlines and takes care to test each site before it goes live.',
-      'Zach specialises in search engine optimisation (SEO), helping businesses build their visibility on Google and turn more visits into enquiries. He focuses on how sites are structured, how quickly they load and how easily customers can find what they need.',
+      'Zac Bartley leads website production for Northwick Marshall. He has built 38 websites and manages projects from the initial brief through design, development and launch. He is used to working to tight deadlines and takes care to test each site before it goes live.',
+      'Zac specialises in search engine optimisation (SEO), helping businesses build their visibility on Google and turn more visits into enquiries. He focuses on how sites are structured, how quickly they load and how easily customers can find what they need.',
       'He also develops CRMs and custom business software. He works with clients to understand their day-to-day processes and builds tools around the work their teams need to do.',
     ],
   },
