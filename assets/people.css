@@ -6,8 +6,7 @@
 .people-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); align-items: start; padding-top: 8px; }
 .person-link { display: block; min-width: 0; }
 .person-link:nth-child(1) { margin-top: 55px; }
-.person-link:nth-child(3) { margin-top: 30px; }
-.person-link:nth-child(4) { margin-top: 65px; }
+.person-link:nth-child(3), .person-link:nth-child(4) { margin-top: 30px; }
 .person-link:nth-child(5) { margin-top: 15px; }
 .person-frame { overflow: hidden; height: clamp(230px, 23vw, 340px); background: var(--paper); transition: transform .3s ease; }
 .person-frame img { height: 100%; width: 100%; object-fit: cover; object-position: center 35%; filter: grayscale(1); transition: filter .3s ease; }
