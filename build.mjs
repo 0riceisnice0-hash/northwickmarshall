@@ -62,7 +62,7 @@ const link = (href, label, style = 'text-link') => `<a class="${style}" href="${
 const photo = (file, alt, eager = false) => `<img src="assets/${file}" alt="${alt}" width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 
 const services = [
-  { slug: 'diagnose', name: 'Diagnose', summary: 'A comprehensive business health audit identifying operational gaps and growth goals.', description: 'We provide detailed business assessments to uncover bottlenecks. Deliverables include a SWOT analysis, financial health check, and a feasibility report. Structured as a fixed-fee diagnostic package, this offers small and medium-sized business owners total clarity on their current standing.', image: 'meeting.jpg', alt: 'Stock photograph of colleagues reviewing their work around a table', heading: 'Clarity on where you stand', included: 'An introduction to our services with a sample of the deliverables we are confident will help move your business forward.',
+  { slug: 'diagnose', name: 'Diagnose', summary: 'A comprehensive business health audit identifying operational gaps and growth goals.', description: 'We provide detailed business assessments to uncover bottlenecks. Deliverables include a SWOT analysis, financial health check, and a feasibility report. Structured as a fixed-fee diagnostic package, this offers small and medium-sized business owners total clarity on their current standing.', image: 'assessment.jpg', alt: 'Reviewing financial documents with a calculator', heading: 'Clarity on where you stand', included: 'An introduction to our services with a sample of the deliverables we are confident will help move your business forward.',
     sections: [
       { title: 'Business assessment', text: 'An overall view of the business including sales, marketing, finances, operations, people and risks, and a rundown of customer feedback and opportunities. Presenting a short- and longer-term view, we help put an action plan together to take you to the next level.' },
       { title: 'SWOT analysis', text: 'A review of the business through the lenses of strengths, weaknesses, opportunities and threats. This gives the business a view of what is going well and where to improve, both internally and externally, creating a framework of options to move forward.' },
@@ -75,8 +75,8 @@ const services = [
     name: 'Design & Deliver',
     summary: 'Building custom roadmaps and delivery frameworks for immediate tactical improvements.',
     description: 'With the foundations in place and stable, we help to deliver growth with specialised solutions including project and change management, staff training and development, or targeted technology to help our customers’ businesses move into high gear.',
-    image: 'workspace.jpg',
-    alt: 'A sunlit meeting space with a long table and glass partitions',
+    image: 'workshop.jpg',
+    alt: 'A team organising ideas on a whiteboard during a planning workshop',
     heading: 'Turn direction into delivery',
     included: 'A full range of services with a joint ownership and delivery, helping to get the best out of people, process and technology.',
     sections: [
@@ -86,7 +86,21 @@ const services = [
       { title: 'Next steps', text: 'We can work with existing suppliers to make sure everything is aligned, from the website and social media to branding, financial reporting, legal and compliance, or any other business partner, to ensure success.' },
     ],
   },
-  { slug: 'transform', name: 'Partner and Transform', summary: 'Embedded partnership focusing on long-term value creation and organisational evolution.', description: lorem, image: 'london-dusk.jpg', alt: 'The City of London skyline across the River Thames at dusk', heading: 'Build what comes next', sections: ['Our partnership', 'Business evolution', 'Long-term value', 'Next steps'].map(title => ({ title, text: lorem })) },
+  {
+    slug: 'transform',
+    name: 'Partner and Transform',
+    summary: 'Embedded partnership focusing on long-term value creation and organisational evolution.',
+    description: 'Building long-term partnerships to help our clients transform, launch new products and deliver projects to grow their client portfolio.',
+    image: 'partnership.jpg',
+    alt: 'Two colleagues in conversation across a table with an open laptop',
+    heading: 'Build what comes next',
+    sections: [
+      { title: 'Partnership', text: 'Supporting clients with expertise in a wide variety of areas, from marketing to IT, training and HR to finance and legal.' },
+      { title: 'Business evaluation', text: 'Looking at opportunities to reduce costs or increase revenue, and providing detailed plans to deliver these improvements with our clients.' },
+      { title: 'Long-term value', text: 'We take a long-term view, working with clients to keep their IT security up to date, help manage risk and improve performance across all their KPIs.' },
+      { title: 'Next steps', text: 'Regular business reviews and check-ins to recommend new avenues for exploration and new opportunities to investigate.' },
+    ],
+  },
 ];
 
 function brand() {
@@ -124,7 +138,7 @@ const intro = (title, body = lorem, className = '') => `<section class="page-int
 
 const support = () => `<section class="support-section" data-stack-panel><div class="wrap">
   <div class="support-intro"><h2>From business health checks<br> to business transformation</h2><p>A focussed diagnostic, a practical delivery plan or an ongoing partnership.</p></div>
-  <div class="support-layout"><div class="support-image">${photo('workspace.jpg', 'Stock photograph of a bright meeting room with a long table and glass partitions')}</div>
+  <div class="support-layout"><div class="support-image">${photo('project-team.jpg', 'A project team working together around a shared table')}</div>
     <div class="support-services">${services.map(service => `<article class="support-service"><h3><a href="${service.slug}.html">${service.name}${arrow}</a></h3><p>${service.summary}</p></article>`).join('')}</div>
   </div>
 </div></section>`;
@@ -141,7 +155,7 @@ pages['index.html'] = {
 };
 pages['about.html'] = {
   title: 'About us', active: 'about',
-  content: `${intro('About<br> Northwick Marshall', "We're here to help and support our clients to achieve a positive outcome.")}<section class="about-visual wrap">${office()}</section><section class="section"><div class="wrap reading-split"><h2>Working<br>in partnership</h2><div>${companyCopy()}</div></div></section>${approach()}<section class="section"><div class="wrap editorial-split">${photo('meeting.jpg', 'Stock photograph of colleagues collaborating around a shared table')}<div><h2>Our associates</h2><p>Business analysis and project management, learning and development, and organisational and community development.</p>${link('associates.html', 'Meet our associates')}</div></div></section>${cta()}`,
+  content: `${intro('About<br> Northwick Marshall', "We're here to help and support our clients to achieve a positive outcome.")}<section class="about-visual wrap"><figure class="office-image">${photo('studio.jpg', 'Daylight streaming into an open-plan office with exposed timber beams')}</figure></section><section class="section"><div class="wrap reading-split"><h2>Working<br>in partnership</h2><div>${companyCopy()}</div></div></section>${approach()}<section class="section"><div class="wrap editorial-split">${photo('meeting.jpg', 'Stock photograph of colleagues collaborating around a shared table')}<div><h2>Our associates</h2><p>Business analysis and project management, learning and development, and organisational and community development.</p>${link('associates.html', 'Meet our associates')}</div></div></section>${cta()}`,
 };
 pages['services.html'] = {
   title: 'Our services', active: 'services',
@@ -151,7 +165,7 @@ for (const service of services) {
   const title = service.slug === 'design-deliver' ? 'Design<br>& Deliver' : service.slug === 'transform' ? 'Partner and<br> Transform' : service.name;
   pages[`${service.slug}.html`] = {
     title: service.name, active: 'services',
-    content: `<section class="service-hero wrap"><div><h1>${title}</h1><p>${service.summary}</p>${link('contact.html', 'Contact us', 'button')}</div>${photo(service.image, service.alt, true)}</section><section class="section"><div class="wrap reading-split"><h2>${service.heading}</h2><p class="lead">${service.description}</p></div></section><section class="section deliverables"><div class="wrap"><div class="section-top"><h2>What’s included</h2><p>${service.included ?? lorem}</p></div><div class="detail-grid">${service.sections.map(section => `<article><h3>${section.title}</h3><p>${section.text}</p></article>`).join('')}</div></div></section><section class="section"><div class="wrap"><div class="section-top"><h2>Keep exploring</h2>${link('services.html', 'All services')}</div>${serviceList(services.filter(s => s.slug !== service.slug))}</div></section>${cta()}`,
+    content: `<section class="service-hero wrap"><div><h1>${title}</h1><p>${service.summary}</p>${link('contact.html', 'Contact us', 'button')}</div>${photo(service.image, service.alt, true)}</section><section class="section"><div class="wrap reading-split"><h2>${service.heading}</h2><p class="lead">${service.description}</p></div></section><section class="section deliverables"><div class="wrap"><div class="section-top"><h2>What’s included</h2>${service.included ? `<p>${service.included}</p>` : ''}</div><div class="detail-grid">${service.sections.map(section => `<article><h3>${section.title}</h3><p>${section.text}</p></article>`).join('')}</div></div></section><section class="section"><div class="wrap"><div class="section-top"><h2>Keep exploring</h2>${link('services.html', 'All services')}</div>${serviceList(services.filter(s => s.slug !== service.slug))}</div></section>${cta()}`,
   };
 }
 pages['associates.html'] = {

@@ -8,6 +8,12 @@ Downloaded from Unsplash's image CDN and served locally. These are illustrative 
 - `assets/meeting.jpg`: https://images.unsplash.com/photo-1521737711867-e3b97375f902 — team collaboration photograph.
 - `assets/workspace.jpg`: https://images.unsplash.com/photo-1497366811353-6870744d04b2 — collaborative workspace photograph.
 
+- `assets/assessment.jpg` https://images.unsplash.com/photo-1554224155-6726b3ff858f
+- `assets/workshop.jpg` https://images.unsplash.com/photo-1552664730-d307ca884978
+- `assets/partnership.jpg` https://images.unsplash.com/photo-1551836022-d5d88e9218df
+- `assets/project-team.jpg` https://images.unsplash.com/photo-1522071820081-009f0129c71c
+- `assets/studio.jpg` https://images.unsplash.com/photo-1556761175-4b46a572b786
+
 Unsplash licence: https://unsplash.com/license
 
 ## Generated office concept
