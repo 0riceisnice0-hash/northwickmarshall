@@ -4,8 +4,9 @@ const out = new URL('./dist/', import.meta.url);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL('./assets/', import.meta.url), new URL('assets/', out), { recursive: true });
-const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
-const longer = `${lorem} Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`;
+const site = 'https://northwickmarshall.com/';
+const urlFor = path => new URL(path === 'index.html' ? '' : path, site).href;
+const webImage = file => 'assets/web/' + file.split('/').pop().split('.')[0] + '.webp';
 const phoneDisplay = '07879 650669';
 const phoneInternational = '+447879650669';
 const homeIntroduction = 'We specialise in enabling businesses to deliver key projects on time and on budget. Using years of experience with large blue-chip companies, we act as the perfect plug in to your business helping you navigate IT Change & Transformation.';
@@ -46,20 +47,10 @@ const people = [
       'He also develops CRMs and custom business software. He works with clients to understand their day-to-day processes and builds tools around the work their teams need to do.',
     ],
   },
-  {
-    name: 'Matt Smith', slug: 'associate-four', role: 'Lorem ipsum dolor sit amet',
-    image: 'people/placeholder.svg', width: 600, height: 800,
-    paragraphs: [longer, lorem],
-  },
-  {
-    name: 'Craig Charles', slug: 'associate-five', role: 'Consectetur adipiscing elit',
-    image: 'people/placeholder.svg', width: 600, height: 800,
-    paragraphs: [longer, lorem],
-  },
 ];
 const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const link = (href, label, style = 'text-link') => `<a class="${style}" href="${href}"><span>${label}</span>${arrow}</a>`;
-const photo = (file, alt, eager = false) => `<img src="assets/${file}" alt="${alt}" width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+const photo = (file, alt, eager = false) => `<img src="${webImage(file)}" alt="${alt}" width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 
 const services = [
   { slug: 'diagnose', name: 'Diagnose', summary: 'A comprehensive business health audit identifying operational gaps and growth goals.', description: 'We provide detailed business assessments to uncover bottlenecks. Deliverables include a SWOT analysis, financial health check, and a feasibility report. Structured as a fixed-fee diagnostic package, this offers small and medium-sized business owners total clarity on their current standing.', image: 'assessment.jpg', alt: 'Reviewing financial documents with a calculator', heading: 'Clarity on where you stand', included: 'An introduction to our services with a sample of the deliverables we are confident will help move your business forward.',
@@ -104,14 +95,14 @@ const services = [
 ];
 
 function brand() {
-  return `<a href="index.html" class="brand" aria-label="Northwick Marshall home"><img src="assets/mark.svg?v=5" width="65" height="44" alt=""><span>Northwick Marshall<small>Consulting</small></span></a>`;
+  return `<a href="./" class="brand" aria-label="Northwick Marshall home"><img src="assets/mark.svg?v=5" width="65" height="44" alt=""><span>Northwick Marshall<small>Consulting</small></span></a>`;
 }
 function nav(active) {
   const items = [['about', 'About'], ['services', 'Services'], ['associates', 'Associates'], ['contact', 'Contact']];
   return `<header class="header"><div class="wrap header-inner">${brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Main navigation">${items.map(([key, label]) => `<a href="${key}.html" ${active === key ? 'aria-current="page"' : ''}>${label}</a>`).join('')}${link('contact.html', 'Contact us', 'button button-small')}</nav></div></header>`;
 }
 function footer(compact = false) {
-  return `<footer class="footer"><div class="wrap footer-main">${brand()}<div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="associates.html">Associates</a><a href="contact.html">Contact</a></div>${compact ? '' : '<a class="footer-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com</a>'}</div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Northwick Marshall</span><span>northwickmarshall.co.uk</span><a href="privacy.html">Privacy policy</a></div></footer>`;
+  return `<footer class="footer"><div class="wrap footer-main">${brand()}<div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="associates.html">Associates</a><a href="contact.html">Contact</a></div>${compact ? '' : '<a class="footer-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com</a>'}</div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Northwick Marshall</span><span>northwickmarshall.com</span><a href="privacy.html">Privacy policy</a></div></footer>`;
 }
 const cta = () => `<section class="cta"><div class="wrap closing-content"><div class="closing-copy"><h2>Let’s talk about<br> your business</h2><p>A health check, a strategic roadmap or support through a wider business change. Tell us what you want to work on.</p>${link('contact.html', 'Contact us', 'button button-dark')}<p class="closing-preparation">Tell us about your current challenge, the outcome you want and any key timescales.</p></div><div class="closing-details"><h3>Contact Ben</h3><p class="closing-experience">Business analysis and project delivery, backed by over 20 years of experience.</p><a class="closing-email" href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com${arrow}</a><div class="closing-service-links">${services.map(service => link(`${service.slug}.html`, service.name)).join('')}</div></div></div></section>`;
 const teamContact = () => `<section class="cta team-contact" aria-labelledby="team-contact-title">
@@ -133,8 +124,8 @@ const office = () => `<figure class="office-image">${photo('workspace.jpg', 'Sto
 function serviceList(items = services, heading = 'h3') {
   return `<div class="service-grid">${items.map(s => `<article class="service-card"><a class="service-photo" href="${s.slug}.html" aria-label="Explore ${s.name}">${photo(s.image, s.alt)}</a><${heading}><a href="${s.slug}.html">${s.name}${arrow}</a></${heading}><p>${s.summary}</p></article>`).join('')}</div>`;
 }
-const approach = () => `<section class="section approach"><div class="wrap"><div class="section-top"><h2>Clear thinking<br>Practical progress</h2><p>${lorem}</p></div><div class="approach-words">${services.map(service => `<h3>${service.name}</h3>`).join('')}</div></div></section>`;
-const intro = (title, body = lorem, className = '') => `<section class="page-intro wrap ${className}"><h1>${title}</h1>${body ? `<p>${body}</p>` : ''}</section>`;
+const approach = () => `<section class="section approach"><div class="wrap"><div class="section-top"><h2>Clear thinking<br>Practical progress</h2><p>${introduction}</p></div><div class="approach-words">${services.map(service => `<h3><a href="${service.slug}.html">${service.name}${arrow}</a></h3>`).join('')}</div></div></section>`;
+const intro = (title, body = '', className = '') => `<section class="page-intro wrap ${className}"><h1>${title}</h1>${body ? `<p>${body}</p>` : ''}</section>`;
 
 const support = () => `<section class="support-section" data-stack-panel><div class="wrap">
   <div class="support-intro"><h2>From business health checks<br> to business transformation</h2><p>A focussed diagnostic, a practical delivery plan or an ongoing partnership.</p></div>
@@ -147,11 +138,11 @@ const pages = {};
 pages['index.html'] = {
   title: 'Consultancy for small and medium businesses', active: '',
   content: `<section class="home-hero" data-stack-panel aria-labelledby="hero-title">
-    <div class="hero-backdrop" aria-hidden="true"><img src="assets/london-dusk.jpg" alt="" width="1800" height="1200" fetchpriority="high"></div>
+    <div class="hero-backdrop" aria-hidden="true"><img src="assets/web/london-dusk.webp" srcset="assets/web/london-mobile.webp 828w, assets/web/london-dusk.webp 1800w" sizes="100vw" alt="" width="1800" height="2400" fetchpriority="high"></div>
     <div class="wrap hero-composition"><div class="hero-copy"><h1 id="hero-title">Consultancy for<br> <span class="accent">small and medium<br> businesses</span></h1><p>${homeIntroduction}</p>${link('contact.html', 'Contact us', 'button')}</div></div>
   </section>
   <div class="home-content">${support()}<div class="panel-pause" aria-hidden="true"></div>
-  <section class="section home-partnership" data-stack-panel><div class="wrap partnership-layout"><div><h2>Northwick Marshall<br>Consulting</h2>${companyCopy()}<div class="partnership-links">${link('about.html', 'About Northwick Marshall')}${link('associates.html', 'Meet our associates')}</div></div>${office()}</div></section><div class="panel-pause" aria-hidden="true"></div>${cta()}</div>`,
+  <section class="section home-partnership" data-stack-panel><div class="wrap partnership-layout"><div><h2>Northwick Marshall<br> Consulting</h2>${companyCopy()}<div class="partnership-links">${link('about.html', 'About Northwick Marshall')}${link('associates.html', 'Meet our associates')}</div></div>${office()}</div></section><div class="panel-pause" aria-hidden="true"></div>${cta()}</div>`,
 };
 pages['about.html'] = {
   title: 'About us', active: 'about',
@@ -159,10 +150,10 @@ pages['about.html'] = {
 };
 pages['services.html'] = {
   title: 'Our services', active: 'services',
-  content: `${intro('Clarity to begin<br><span class="accent">Confidence to grow</span>', introduction)}<section class="section service-directory"><div class="wrap">${serviceList(services, 'h2')}</div></section><section class="section service-explanation"><div class="wrap reading-split"><h2>Start with<br>a clearer picture</h2><div><p class="lead">${services[0].description}</p>${link('diagnose.html', 'Explore Diagnose')}</div></div></section>${teamContact()}`,
+  content: `${intro('Business consultancy<br> <span class="accent">services</span>', introduction)}<section class="section service-directory"><div class="wrap">${serviceList(services, 'h2')}</div></section><section class="section service-explanation"><div class="wrap reading-split"><h2>Start with<br>a clearer picture</h2><div><p class="lead">${services[0].description}</p>${link('diagnose.html', 'Explore Diagnose')}</div></div></section>${teamContact()}`,
 };
 for (const service of services) {
-  const title = service.slug === 'design-deliver' ? 'Design<br>& Deliver' : service.slug === 'transform' ? 'Partner and<br> Transform' : service.name;
+  const title = service.slug === 'design-deliver' ? 'Design<br> & Deliver' : service.slug === 'transform' ? 'Partner and<br> Transform' : service.name;
   pages[`${service.slug}.html`] = {
     title: service.name, active: 'services',
     content: `<section class="service-hero wrap"><div><h1>${title}</h1><p>${service.summary}</p>${link('contact.html', 'Contact us', 'button')}</div>${photo(service.image, service.alt, true)}</section><section class="section"><div class="wrap reading-split"><h2>${service.heading}</h2><p class="lead">${service.description}</p></div></section><section class="section deliverables"><div class="wrap"><div class="section-top"><h2>What’s included</h2>${service.included ? `<p>${service.included}</p>` : ''}</div><div class="detail-grid">${service.sections.map(section => `<article><h3>${section.title}</h3><p>${section.text}</p></article>`).join('')}</div></div></section><section class="section"><div class="wrap"><div class="section-top"><h2>Keep exploring</h2>${link('services.html', 'All services')}</div>${serviceList(services.filter(s => s.slug !== service.slug))}</div></section>${cta()}`,
@@ -172,30 +163,96 @@ pages['associates.html'] = {
   title: 'Our associates', active: 'associates',
   content: `<section class="people-hero wrap"><div class="people-heading"><h1>Our<br> <span class="accent">associates</span></h1><p>Different experience. A shared commitment to your business. Meet the people behind Northwick Marshall.</p></div><div class="people-stage"><div class="people-portraits">
   <button class="people-step" type="button" data-direction="-1" aria-label="Previous associate" aria-controls="people-gallery" hidden>${arrow}</button>
-  <div class="people-gallery" id="people-gallery">${people.map((person, index) => `<a class="person-link person-link-${person.slug}" href="#${person.slug}" data-person="${person.slug}" aria-controls="${person.slug}" aria-label="About ${person.name}"><div class="person-frame associate-image-${person.slug}"><img src="assets/${person.image}" alt="" width="${person.width}" height="${person.height}" fetchpriority="${index === 0 ? 'high' : 'auto'}"></div><div class="person-name"><h2>${person.name}</h2>${arrow}</div><p>${person.role}</p></a>`).join('')}</div>
+  <div class="people-gallery" id="people-gallery">${people.map((person, index) => `<a class="person-link person-link-${person.slug}" href="#${person.slug}" data-person="${person.slug}" aria-controls="${person.slug}" aria-label="About ${person.name}"><div class="person-frame associate-image-${person.slug}"><img src="${webImage(person.image)}" alt="${person.name}" width="${person.width}" height="${person.height}" fetchpriority="${index === 0 ? 'high' : 'auto'}"></div><div class="person-name"><h2>${person.name}</h2>${arrow}</div><p>${person.role}</p></a>`).join('')}</div>
   <button class="people-step" type="button" data-direction="1" aria-label="Next associate" aria-controls="people-gallery" hidden>${arrow}</button>
   <p class="people-status" role="status"></p></div>
   <div class="people-biographies">${people.map(person => `<article class="person-biography" id="${person.slug}" aria-labelledby="bio-title-${person.slug}"><h2 id="bio-title-${person.slug}">${person.name}</h2>${person.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</article>`).join('')}</div></div></section>${teamContact()}`,
 };
 pages['contact.html'] = {
   title: 'Contact us', active: 'contact',
-  content: `${intro('Your next chapter<br><span class="accent">Starts here</span>', '', 'contact-intro')}<section class="section contact-section"><div class="wrap contact-grid"><div class="contact-details"><h2>Let’s talk</h2><div><h3>Email</h3><a href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com${arrow}</a></div><div><h3>Phone & WhatsApp</h3><a href="tel:${phoneInternational}">${phoneDisplay}${arrow}</a><a class="whatsapp-link" href="https://wa.me/${phoneInternational.slice(1)}">Message on WhatsApp${arrow}</a></div><div><h3>Website</h3><p>northwickmarshall.co.uk</p></div></div><form id="enquiry-form"><h2>Make an enquiry</h2><div class="field-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div></div><div class="field"><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization"></div><div class="field"><label for="service">I’m interested in</label><select id="service" name="service"><option>A first conversation</option>${services.map(s => `<option>${s.name}</option>`).join('')}</select></div><div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" rows="4" required></textarea></div><p class="form-note">Opens your email app with your enquiry ready to send.</p><button class="button" type="submit"><span>Prepare email</span>${arrow}</button><p id="form-status" role="status" aria-live="polite"></p></form></div></section>`,
+  content: `${intro('Contact<br> <span class="accent">Northwick Marshall</span>', '', 'contact-intro')}<section class="section contact-section"><div class="wrap contact-grid"><div class="contact-details"><h2>Let’s talk</h2><div><h3>Email</h3><a href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com${arrow}</a></div><div><h3>Phone & WhatsApp</h3><a href="tel:${phoneInternational}">${phoneDisplay}${arrow}</a><a class="whatsapp-link" href="https://wa.me/${phoneInternational.slice(1)}">Message on WhatsApp${arrow}</a></div><div><h3>Website</h3><p>northwickmarshall.com</p></div></div><form id="enquiry-form" action="mailto:northwickmarshall@gmail.com" method="post" enctype="text/plain"><h2>Make an enquiry</h2><div class="field-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div></div><div class="field"><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization"></div><div class="field"><label for="service">I’m interested in</label><select id="service" name="service"><option>A first conversation</option>${services.map(s => `<option>${s.name}</option>`).join('')}</select></div><div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" rows="4" required></textarea></div><p class="form-note">Opens your email app with your enquiry ready to send. <a href="privacy.html">Privacy policy</a></p><button class="button" type="submit"><span>Prepare email</span>${arrow}</button><p id="form-status" role="status" aria-live="polite"></p></form></div></section>`,
 };
 pages['privacy.html'] = {
   title: 'Privacy policy', active: '',
-  content: `${intro('Privacy policy')}<section class="section policy-section"><div class="wrap policy">${['About this policy', 'Information you share with us', 'How information is used', 'Storage and retention', 'Your choices and rights', 'Website hosting and cookies'].map(title => `<section><h2>${title}</h2><p>${longer}</p></section>`).join('')}<section><h2>Contact</h2><a href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com</a></section></div></section>`,
+  content: `${intro('Privacy policy', 'How Northwick Marshall Consulting handles information when you visit this site or make an enquiry.')}
+  <section class="section policy-section"><div class="wrap policy">
+    <section><h2>Contacting us</h2><p>Northwick Marshall Consulting is responsible for the personal information you share with us. To ask a question or raise a concern, email <a href="mailto:northwickmarshall@gmail.com">northwickmarshall@gmail.com</a> or call <a href="tel:${phoneInternational}">${phoneDisplay}</a>.</p></section>
+    <section><h2>What we receive</h2><p>The enquiry form prepares a draft in your email app. We receive your name, email address, chosen service, message and any company name you include only when you send the email. If you call or use WhatsApp, we may also receive your phone number and any details you share. Please leave out sensitive information.</p></section>
+    <section><h2>Why we use it</h2><p>We use your details to answer questions, discuss a project and prepare proposals. When you ask us to take steps towards a contract with you, those steps are our legal basis. For general enquiries and when you represent a business, we rely on our legitimate interest in responding to prospective clients.</p></section>
+    <section><h2>Hosting and cookies</h2><p>GitHub Pages hosts this site and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitor IP addresses for security</a>. The site runs without analytics or advertising cookies. The enquiry form prepares your message on your device and does not store it on the website.</p></section>
+    <section><h2>Communication providers</h2><p>We use Gmail for email. If you choose WhatsApp, it processes your communications under its own terms. These providers may process information outside the UK. See the <a href="https://policies.google.com/privacy">Google privacy policy</a> and <a href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp privacy policy</a> for information about their processing and international transfers.</p></section>
+    <section><h2>How long we keep information</h2><p>We keep correspondence for as long as needed to handle your enquiry and any follow-up, taking account of whether a project goes ahead and whether records are needed to meet legal obligations or resolve a dispute.</p></section>
+    <section><h2>Your rights</h2><p>You can ask us for a copy of your information or to correct it. Depending on the circumstances, you may also ask us to delete, restrict or transfer it, or object to how we use it. Contact us using the details above. You can also <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner’s Office</a>.</p></section>
+  </div></section>`,
 };
-pages['404.html'] = { title: 'Page not found', active: '', content: `<section class="page-intro wrap error-page"><h1>Page not found</h1><p>The page you’re looking for may have moved.</p>${link('index.html', 'Back to home', 'button')}</section>` };
+pages['404.html'] = { title: 'Page not found', active: '', content: `<section class="page-intro wrap error-page"><h1>Page not found</h1><p>The page you’re looking for may have moved.</p>${link('./', 'Back to home', 'button')}</section>` };
 
+const metadata = {
+  'index.html': ['Business Consultancy for Small & Medium Businesses', 'Northwick Marshall helps small and medium businesses plan and deliver IT change, manage projects and improve operations on time and on budget.', 'london-dusk.jpg'],
+  'about.html': ['About Northwick Marshall Consulting', 'Learn how our consultants work alongside business owners, drawing on experience in banking, automotive, telecoms, travel and retail.', 'studio.jpg', 'AboutPage'],
+  'services.html': ['Business Consulting & IT Change Services', 'Compare business health checks, project delivery and ongoing consultancy. Choose the level of support that fits your business and your plans for growth.', 'project-team.jpg', 'CollectionPage'],
+  'diagnose.html': ['Business Health Checks & SWOT Analysis', 'Get a fixed-fee business assessment covering financial health, operational risks, customer feedback and the feasibility of new opportunities.', 'assessment.jpg'],
+  'design-deliver.html': ['Project Delivery & Change Management', 'Turn business priorities into a delivery roadmap with project oversight, process improvement, leadership coaching and staff training.', 'workshop.jpg'],
+  'transform.html': ['Long-Term Business Transformation Consulting', 'Work with a consultant on product launches, cost savings, revenue growth and IT risk. Regular business reviews keep your priorities in focus.', 'partnership.jpg'],
+  'associates.html': ['Meet Our Business Consultants', 'Meet the Northwick Marshall team specialising in business analysis, project management, staff development, websites and custom software.', 'meeting.jpg', 'AboutPage'],
+  'contact.html': ['Contact Northwick Marshall Consulting', 'Call 07879 650669, email or message Northwick Marshall on WhatsApp to discuss a business health check, a project or ongoing support.', 'workspace.jpg', 'ContactPage'],
+  'privacy.html': ['Website Privacy Policy', 'How Northwick Marshall Consulting handles your personal information when you visit our website, email, call or contact us on WhatsApp.', 'london-dusk.jpg'],
+  '404.html': ['Page not found', 'Return to Northwick Marshall Consulting to find our services and contact details.', 'london-dusk.jpg'],
+};
+const org = { '@id': site + '#organisation' };
+const website = { '@id': site + '#website' };
+const name = 'Northwick Marshall Consulting';
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const sitemap = [];
 for (const [path, page] of Object.entries(pages)) {
+  const [headline, description, image, type = 'WebPage'] = metadata[path];
+  const title = escape(headline.includes('Northwick Marshall') ? headline : headline + ' | Northwick Marshall');
+  const canonical = urlFor(path);
+  const social = urlFor('assets/' + image);
+  const home = path === 'index.html';
+  const error = path === '404.html';
+  const service = services.find(item => path === item.slug + '.html');
+  const graph = [
+    { '@type': 'Organization', ...org, name, alternateName: 'Northwick Marshall', url: site,
+      logo: urlFor('assets/mark.svg'), email: 'northwickmarshall@gmail.com', telephone: phoneInternational },
+    { '@type': 'WebSite', ...website, name, url: site, publisher: org, inLanguage: 'en-GB' },
+    { '@type': type, '@id': canonical + '#page', name: headline, description, url: canonical,
+      isPartOf: website, inLanguage: 'en-GB', about: org },
+  ];
+  if (service) graph.push({ '@type': 'Service', name: service.name, serviceType: headline,
+    url: canonical, provider: org, description: service.description, mainEntityOfPage: canonical });
+  if (path === 'associates.html') for (const person of people) {
+    graph.push({ '@type': 'Person', name: person.name, jobTitle: person.role,
+      url: canonical + '#' + person.slug, image: urlFor(webImage(person.image)), affiliation: org });
+  }
+  if (!home && !error) {
+    const trail = [['Home', site]];
+    if (service) trail.push(['Services', urlFor('services.html')]);
+    trail.push([page.title, canonical]);
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, item], i) =>
+      ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  }
+  if (!error) sitemap.push(`  <url><loc>${canonical}</loc></url>`);
   await writeFile(new URL(path, out), `<!doctype html>
 <html lang="en-GB"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#031f40"><meta name="robots" content="noindex,nofollow">
-<title>${page.title} | Northwick Marshall</title><meta name="description" content="Northwick Marshall Consulting — consultancy for small and medium businesses. Diagnose, Design & Deliver, Partner and Transform.">
-<meta property="og:title" content="${page.title} | Northwick Marshall"><meta property="og:description" content="Smart business support. Clarity, direction and a partnership for your next chapter."><meta property="og:type" content="website"><meta property="og:image" content="https://0riceisnice0-hash.github.io/northwickmarshall/assets/london-dusk.jpg">
-<link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/styles.css?v=10"><script src="assets/site.js?v=3" defer></script>${path === 'index.html' ? '<link rel="stylesheet" href="assets/home.css?v=7"><script src="assets/home.js?v=6" defer></script>' : ''}${path === 'associates.html' ? '<link rel="stylesheet" href="assets/people.css?v=15"><script type="module" src="assets/people.js?v=10"></script>' : ''}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#031f40">
+<title>${title}</title><meta name="description" content="${escape(description)}">
+${error ? `<base href="${site}"><meta name="robots" content="noindex">` : `<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${canonical}">
+<meta property="og:url" content="${canonical}"><meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="${name}"><meta property="og:type" content="website">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${escape(description)}">
+<meta property="og:image" content="${social}"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`}
+<link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml"><link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=11"><script src="assets/site.js?v=3" defer></script>${path === 'index.html' ? '<link rel="stylesheet" href="assets/home.css?v=7"><script src="assets/home.js?v=6" defer></script>' : ''}${path === 'associates.html' ? '<link rel="stylesheet" href="assets/people.css?v=16"><script type="module" src="assets/people.js?v=10"></script>' : ''}
 </head><body class="page-${path.replace('.html', '')}"><a class="skip-link" href="#main">Skip to content</a>${nav(page.active)}<main id="main">${page.content}</main>${footer(path === 'index.html')}</body></html>\n`);
 }
 await writeFile(new URL('.nojekyll', out), '');
-await writeFile(new URL('robots.txt', out), 'User-agent: *\nDisallow: /\n');
+await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
+await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.join('\n')}
+</urlset>
+`);
 console.log(`Built ${Object.keys(pages).length} pages in dist`);

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('dm-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+.form-note a { text-decoration: underline; }
+.approach-words a:hover { text-decoration: underline; }
 :root {
   --navy: #031f40;
   --gold: #dbb93d;
